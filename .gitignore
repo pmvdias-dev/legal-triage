@@ -7,3 +7,5 @@ data/
 eval/results/
 .pytest_cache/
 *.pem
+node_modules/
+frontend/dist/
