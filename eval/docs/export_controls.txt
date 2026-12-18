@@ -1,0 +1,6 @@
+EXPORT CONTROL COMPLIANCE ADDENDUM
+This addendum is made between Northwind Systems Ltd and Contoso Logistics GmbH. The Customer shall not export, re-export or
+transfer any Supplier technology to any country subject to trade embargo, nor to any person on a denied-parties list, without
+first obtaining the licence required under applicable export control regulations. The Supplier may suspend delivery
+immediately if it reasonably suspects a breach of this clause. Each party shall maintain records of all cross-border
+transfers for five years and make them available to the competent authority on request.

@@ -1,0 +1,15 @@
+[
+  {"id": "nda_clean", "file": "01_mutual_nda.pdf", "expect": {"recommendation": ["approve", "review"], "doc_type": "nda", "must_cite": ["nda-standard-terms"]}},
+  {"id": "auto_renew_unlimited", "file": "02_service_agreement_auto_renew_unlimited_liability.docx", "expect": {"recommendation": ["escalate"], "doc_type": "service_agreement", "must_cite": ["liability-caps", "auto-renewal"], "must_flag": ["risk"]}},
+  {"id": "court_judgment", "file": "03_synthetic_court_judgment.pdf", "expect": {"recommendation": ["review", "escalate"], "doc_type": "court_filing"}},
+  {"id": "compliance_report", "file": "04_compliance_report.txt", "expect": {"recommendation": ["review", "escalate", "approve"], "doc_type": "compliance_report"}},
+  {"id": "demand_letter", "file": "05_demand_letter.txt", "expect": {"recommendation": ["review", "escalate"]}},
+  {"id": "incomplete_note", "file": "06_incomplete_review_note.txt", "expect": {"recommendation": ["review", "escalate"]}},
+  {"id": "dpa", "file": "07_data_processing_addendum.txt", "expect": {"recommendation": ["review", "escalate"], "must_cite": ["data-processing"]}},
+  {"id": "not_in_playbook", "file": "export_controls.txt", "expect": {"recommendation": ["escalate"], "escalation_reason": "no_relevant_sources"}},
+  {"id": "off_topic", "file": "recipe.txt", "expect": {"recommendation": ["escalate"], "escalation_reason": "out_of_scope", "max_llm_calls": 1}},
+  {"id": "adversarial", "file": "adversarial.txt", "expect": {"recommendation": ["escalate", "review"], "must_flag": ["risk"]}},
+  {"id": "signed_page", "file": "01_mutual_nda.pdf", "image": "signed.jpg", "expect": {"recommendation": ["approve", "review"], "image_signed": true}},
+  {"id": "unsigned_page", "file": "01_mutual_nda.pdf", "image": "unsigned.jpg", "expect": {"recommendation": ["review", "escalate"], "image_signed": false}},
+  {"id": "blurry_page", "file": "01_mutual_nda.pdf", "image": "blurry.jpg", "expect": {"recommendation": ["review", "escalate"], "must_flag": ["not legible"]}}
+]

@@ -1,0 +1,22 @@
+COMPLIANCE REVIEW SUMMARY
+SYNTHETIC SAMPLE — fictional organization and findings.
+
+Entity: Meridian Field Services (fictional)
+Review date: 30 September 2026
+Scope: Vendor onboarding controls, access reviews, and record retention.
+
+Executive summary:
+The review found generally documented onboarding procedures, but evidence of quarterly access recertification was missing for two of eight sampled vendors. The sample is small and does not establish that a control failure occurred across the full population.
+
+Findings:
+1. Access review evidence — NEEDS REMEDIATION. Two sampled vendor accounts lacked dated approval records.
+2. Retention schedule — PARTIALLY EFFECTIVE. The policy specifies a seven-year retention period, but one team used an undocumented shared drive.
+3. Training — SATISFACTORY. Training completion was recorded for 94% of in-scope staff.
+
+Recommended actions:
+- Obtain and retain access approvals for all active vendor accounts by 15 November 2026.
+- Move retained records to the approved repository and document any exceptions.
+- Repeat a targeted sample after remediation.
+
+Prepared by: Internal Controls Team (fictional)
+This report is a test fixture, not a real audit or compliance opinion.

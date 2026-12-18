@@ -1,0 +1,12 @@
+DATA PROCESSING ADDENDUM — KEY TERMS
+SYNTHETIC SAMPLE — fictional parties and terms.
+
+Parties: Harborlight Operations Ltd. (Controller) and Brightpath Systems LLC (Processor)
+Effective date: 15 October 2026
+
+Processing purpose: Provide hosted workflow services and technical support.
+Data categories: Business contact details, user account identifiers, support-ticket content.
+Processor duties: Process personal data only on documented instructions; restrict access to authorized personnel; use appropriate technical and organizational safeguards; notify Controller without undue delay after becoming aware of a personal data breach; assist with data-subject requests where reasonably possible.
+Subprocessors: Processor will maintain a current subprocessor list and provide advance notice of material changes.
+Deletion: On termination, delete or return personal data unless retention is required by applicable law.
+Review note: This is a simplified synthetic fixture and is not a complete data protection agreement or legal advice.
