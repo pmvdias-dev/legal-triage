@@ -1,0 +1,7 @@
+# Local testing only: mounts YOUR AWS credentials read-only into the container. Never bake them into the image.
+services:
+  triage:
+    volumes:
+      - ${USERPROFILE}/.aws:/home/appuser/.aws:ro
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-default}

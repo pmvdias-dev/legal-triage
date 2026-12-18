@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: EC2 role and instance profile for legal-triage (Bedrock, one S3 bucket, CloudWatch Logs, ECR pull).
+
+Parameters:
+  ChatModelId:
+    Type: String
+    Default: anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: Foundation model id behind the inference profile in BEDROCK_MODEL_ID (without the us. prefix).
+  EmbedModelId:
+    Type: String
+    Default: amazon.titan-embed-text-v2:0
+
+Resources:
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: legal-triage-ec2
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: legal-triage-access
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              # A "us." inference profile routes to the model in several US regions, so the
+              # foundation-model ARN needs a wildcard region. Profile ARN is in this account.
+              - Sid: Bedrock
+                Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                  - bedrock:InvokeModelWithResponseStream
+                Resource:
+                  - !Sub "arn:aws:bedrock:*::foundation-model/${ChatModelId}"
+                  - !Sub "arn:aws:bedrock:*::foundation-model/${EmbedModelId}"
+                  - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.${ChatModelId}"
+              - Sid: S3Objects
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                Resource: !Sub "arn:aws:s3:::legal-triage-${AWS::AccountId}-${AWS::Region}/*"
+              - Sid: S3List
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub "arn:aws:s3:::legal-triage-${AWS::AccountId}-${AWS::Region}"
+              - Sid: Logs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                  - logs:DescribeLogStreams
+                Resource: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/legal-triage/*"
+              - Sid: EcrToken
+                Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Sid: EcrPull
+                Effect: Allow
+                Action:
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:BatchCheckLayerAvailability
+                Resource: !Sub "arn:aws:ecr:${AWS::Region}:${AWS::AccountId}:repository/legal-triage"
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: legal-triage-ec2
+      Roles:
+        - !Ref InstanceRole
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt InstanceRole.Arn
+  InstanceProfileName:
+    Value: !Ref InstanceProfile

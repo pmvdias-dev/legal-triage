@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: legal-triage EC2 instance (T27 network and instance, T28 container start through user data).
+
+Parameters:
+  AllowedCidr:
+    Type: String
+    AllowedPattern: '^\d{1,3}(\.\d{1,3}){3}/\d{1,2}$'
+    Description: Only this CIDR may reach port 80, for example 203.0.113.10/32. The app has no login.
+  BedrockModelId:
+    Type: String
+    Default: us.anthropic.claude-haiku-4-5-20251001-v1:0
+  InstanceType:
+    Type: String
+    Default: t3.small
+  LatestAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: legal-triage-sg
+      GroupDescription: legal-triage web access from one CIDR only (no SSH, no port 8000)
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: !Ref AllowedCidr
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmi
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: legal-triage-ec2
+      SecurityGroupIds:
+        - !GetAtt SecurityGroup.GroupId
+      # Hop limit 2 lets the container reach the instance role credentials (default 1 blocks it).
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 2
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 20
+            VolumeType: gp3
+            Encrypted: true
+      Tags:
+        - Key: Name
+          Value: legal-triage
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -ex
+          dnf install -y docker
+          systemctl enable --now docker
+          REG=${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com
+          aws ecr get-login-password --region ${AWS::Region} | docker login --username AWS --password-stdin $REG
+          docker run -d --name triage --restart unless-stopped -p 80:8000 \
+            -e AWS_REGION=${AWS::Region} -e BEDROCK_MODEL_ID=${BedrockModelId} \
+            -e S3_BUCKET=legal-triage-${AWS::AccountId}-${AWS::Region} \
+            -v triage-data:/data \
+            --log-driver=awslogs --log-opt awslogs-region=${AWS::Region} \
+            --log-opt awslogs-group=/legal-triage/app --log-opt awslogs-create-group=true \
+            $REG/legal-triage:latest
+
+Outputs:
+  InstanceId:
+    Value: !Ref Instance
+  PublicIp:
+    Value: !GetAtt Instance.PublicIp
+  Url:
+    Value: !Sub "http://${Instance.PublicIp}/"

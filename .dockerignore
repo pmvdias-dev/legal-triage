@@ -1,0 +1,16 @@
+.git
+.env
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+frontend/dist
+backend/tests
+backend/data
+backend/run_local.py
+backend/smoke_bedrock.py
+eval
+docs
+infra
+*.db
+*.pem

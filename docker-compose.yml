@@ -1,0 +1,18 @@
+# On EC2 credentials come from the instance role: nothing to configure here.
+# HOST_PORT defaults to 80 (EC2). For local runs set HOST_PORT=8000.
+services:
+  triage:
+    build: .
+    image: legal-triage:latest
+    ports:
+      - "${HOST_PORT:-80}:8000"
+    environment:
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID}
+      S3_BUCKET: ${S3_BUCKET:-}
+    volumes:
+      - triage-data:/data
+    restart: unless-stopped
+
+volumes:
+  triage-data:
