@@ -14,11 +14,16 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>Legal Contract Triage</h1>
-        <nav>
-          <button className={view === "submit" ? "active" : ""} onClick={() => setView("submit")}>Analyse</button>
-          <button className={view === "queue" ? "active" : ""} onClick={() => setView("queue")}>Review queue</button>
-        </nav>
+        <div className="bar">
+          <div className="brand">
+            <div className="logo" aria-hidden="true">§</div>
+            <div><strong>Contract Triage</strong><span>Check a contract against your playbook</span></div>
+          </div>
+          <nav aria-label="Main">
+            <button className={view === "submit" ? "active" : ""} aria-current={view === "submit" ? "page" : undefined} onClick={() => setView("submit")}>New analysis</button>
+            <button className={view === "queue" ? "active" : ""} aria-current={view === "queue" ? "page" : undefined} onClick={() => setView("queue")}>Review queue</button>
+          </nav>
+        </div>
       </header>
       <main>
         {view === "submit" && <SubmitForm onStarted={(id) => { setJobId(id); setView("run"); }} />}
